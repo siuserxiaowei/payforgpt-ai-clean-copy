@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Clean Copy — PayForGPT</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-48.png" width="28" height="28" alt="AI Clean Copy" class="brand-icon" />
+      <div>
+        <div class="brand-title" data-i18n="brandTitle">AI 干净复制</div>
+        <div class="brand-sub" data-i18n="brandSub">纯本地零上传 · PayForGPT 工具</div>
+      </div>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn active" data-lang="zh-CN">简体</button>
+      <button type="button" class="lang-btn" data-lang="zh-TW">繁體</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" class="tab-btn active" id="tab-sandbox" role="tab" aria-selected="true" data-tab="sandbox" data-i18n="tabSandbox">
+      快速清洗台
+    </button>
+    <button type="button" class="tab-btn" id="tab-settings" role="tab" aria-selected="false" data-tab="settings" data-i18n="tabSettings">
+      页面按钮与规则设置
+    </button>
+  </nav>
+
+  <main class="content">
+    <!-- Tab 1: Paste & Clean Sandbox -->
+    <section id="panel-sandbox" class="panel" role="tabpanel" aria-labelledby="tab-sandbox">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title" data-i18n="inputTitle">粘贴任意 AI 回答（支持 Kimi / 豆包 / Grok 等）</div>
+          </div>
+          <div class="mini-actions">
+            <button type="button" id="btn-sample" class="btn-chip" data-i18n="btnSample">填入示例</button>
+            <button type="button" id="btn-clear" class="btn-chip" data-i18n="btnClear">清空</button>
+          </div>
+        </div>
+        <textarea
+          id="raw-input"
+          class="raw-input"
+          rows="5"
+          spellcheck="false"
+          data-i18n-placeholder="inputPlaceholder"
+          placeholder="粘贴带有 **星号**、<think> 思考过程、【4:0†source】 引用或 \(LaTeX\) 公式的 AI 回答..."
+        ></textarea>
+
+        <div class="mode-bar" role="group" aria-label="Output format">
+          <button type="button" class="mode-pill active" data-mode="word" data-i18n="modeWord">Word 富文本</button>
+          <button type="button" class="mode-pill" data-mode="wechat" data-i18n="modeWechat">公众号 HTML</button>
+          <button type="button" class="mode-pill" data-mode="markdown" data-i18n="modeMd">Clean MD</button>
+          <button type="button" class="mode-pill" data-mode="plain" data-i18n="modePlain">纯文本</button>
+        </div>
+
+        <div class="preview-wrap">
+          <div class="preview-head">
+            <span class="preview-label" data-i18n="previewLabel">实时清洗预览</span>
+            <span id="stats-bar" class="stats-bar">0 字 · 0 段</span>
+          </div>
+          <div id="preview-rich" class="preview-rich"></div>
+          <pre id="preview-code" class="preview-code hidden"></pre>
+        </div>
+
+        <div class="action-row">
+          <button type="button" id="btn-copy" class="btn-primary flex-1" data-i18n="btnCopy">一键干净复制</button>
+          <button type="button" id="btn-download" class="btn-secondary" data-i18n="btnDownload">下载 .md</button>
+        </div>
+        <div id="copy-status" class="status-hint" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Tab 2: In-Page Button & Cleaning Rules -->
+    <section id="panel-settings" class="panel hidden" role="tabpanel" aria-labelledby="tab-settings">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title" data-i18n="pageBtnTitle">AI 网页内嵌按钮设置</div>
+          <span class="badge-saved" id="saved-badge" data-i18n="savedBadge">已自动保存</span>
+        </div>
+
+        <label class="toggle-row">
+          <div class="toggle-text">
+            <span class="toggle-title" data-i18n="optShowBtn">显示页面「✨ 干净复制」按钮</span>
+            <span class="toggle-desc" data-i18n="optShowBtnDesc">自动注入 ChatGPT / DeepSeek / Claude / Gemini 回复底部</span>
+          </div>
+          <input type="checkbox" id="opt-show-page-btn" checked />
+        </label>
+
+        <div class="select-row">
+          <label for="opt-default-format" class="select-label" data-i18n="optDefaultFmt">页面按钮默认复制格式</label>
+          <select id="opt-default-format" class="select-input">
+            <option value="word" data-i18n="modeWord">Word 富文本</option>
+            <option value="wechat" data-i18n="modeWechat">公众号 HTML</option>
+            <option value="markdown" data-i18n="modeMd">Clean MD</option>
+            <option value="plain" data-i18n="modePlain">纯文本</option>
+          </select>
+        </div>
+
+        <div class="platform-tags">
+          <span class="ptag">ChatGPT</span>
+          <span class="ptag">DeepSeek</span>
+          <span class="ptag">Claude</span>
+          <span class="ptag">Gemini</span>
+        </div>
+      </div>
+
+      <div class="card mt-10">
+        <div class="card-head">
+          <div class="card-title" data-i18n="rulesTitle">文本清洗规则（页面与清洗台共用）</div>
+          <button type="button" id="btn-reset" class="btn-chip" data-i18n="btnReset">恢复默认</button>
+        </div>
+
+        <div class="rule-list">
+          <label class="rule-item">
+            <input type="checkbox" id="opt-think" checked />
+            <span>
+              <strong data-i18n="ruleThink">去除 &lt;think&gt; 思考过程</strong>
+              <small data-i18n="ruleThinkDesc">自动剔除 DeepSeek / 推理模型的 &lt;think&gt; 与 &lt;thinking&gt; 块</small>
+            </span>
+          </label>
+
+          <label class="rule-item">
+            <input type="checkbox" id="opt-citations" checked />
+            <span>
+              <strong data-i18n="ruleCitations">去除引用与联网标记</strong>
+              <small data-i18n="ruleCitationsDesc">清理 【4:0†source】、[1]、([source](url)) 及 turn0search 标记</small>
+            </span>
+          </label>
+
+          <label class="rule-item">
+            <input type="checkbox" id="opt-latex" checked />
+            <span>
+              <strong data-i18n="ruleLatex">规范 LaTeX 公式定界符</strong>
+              <small data-i18n="ruleLatexDesc">将 \(...\) 转为 $...$、\[...\] 转为 $$...$$，保护公式内 * 与 _</small>
+            </span>
+          </label>
+
+          <label class="rule-item">
+            <input type="checkbox" id="opt-cjk" />
+            <span>
+              <strong data-i18n="ruleCjk">中英文自动加空格与标点规整</strong>
+              <small data-i18n="ruleCjkDesc">在中英文/数字间自动补空格，保护 URL、代码块与公式</small>
+            </span>
+          </label>
+
+          <label class="rule-item">
+            <input type="checkbox" id="opt-emoji" />
+            <span>
+              <strong data-i18n="ruleEmoji">去除 Emoji 表情符号</strong>
+              <small data-i18n="ruleEmojiDesc">适合正式公文、论文或报告排版</small>
+            </span>
+          </label>
+
+          <label class="rule-item">
+            <input type="checkbox" id="opt-hr" />
+            <span>
+              <strong data-i18n="ruleHr">去除 --- 水平分割线</strong>
+              <small data-i18n="ruleHrDesc">清理 AI 回答中频繁出现的 Markdown 分隔线</small>
+            </span>
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="https://payforgpt.com/tools/chatgpt-markdown" target="_blank" rel="noopener noreferrer" data-i18n="linkWeb">网页完整版</a>
+      <a href="https://payforgpt.com/tools" target="_blank" rel="noopener noreferrer" data-i18n="linkTools">更多免费工具</a>
+      <a href="https://payforgpt.com/price" target="_blank" rel="noopener noreferrer" data-i18n="linkPrice">订阅与开票指南</a>
+    </div>
+    <div class="footer-note" data-i18n="footerNote">独立第三方本地工具 · 零数据上传</div>
+  </footer>
+
+  <script src="lib/cleaner.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

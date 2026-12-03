@@ -1,0 +1,215 @@
+/* PayForGPT AI Clean Copy — Unobtrusive In-Page Pill & Quick Menu */
+.pfg-cc-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 8px;
+  margin-bottom: 4px;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "PingFang TC", "Segoe UI", Roboto, sans-serif;
+  line-height: 1;
+  position: relative;
+  z-index: 20;
+  user-select: none;
+}
+
+.pfg-cc-group {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 999px;
+  background: rgba(250, 248, 244, 0.96);
+  border: 1px solid #a7f3d0;
+  box-shadow: 0 1px 4px rgba(4, 120, 87, 0.08);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.pfg-cc-group:hover {
+  border-color: #047857;
+  box-shadow: 0 2px 8px rgba(4, 120, 87, 0.16);
+}
+
+.pfg-cc-btn,
+.pfg-cc-caret {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #065f46;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  margin: 0;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.pfg-cc-btn {
+  border-radius: 999px 0 0 999px;
+  padding-right: 8px;
+}
+
+.pfg-cc-caret {
+  border-left: 1px solid rgba(4, 120, 87, 0.2);
+  border-radius: 0 999px 999px 0;
+  padding: 6px 8px 6px 6px;
+}
+
+.pfg-cc-btn:hover,
+.pfg-cc-caret:hover {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.pfg-cc-group.pfg-cc-copied {
+  background: #047857;
+  border-color: #047857;
+}
+
+.pfg-cc-group.pfg-cc-copied .pfg-cc-btn,
+.pfg-cc-group.pfg-cc-copied .pfg-cc-caret {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.pfg-cc-group.pfg-cc-copied .pfg-cc-btn:hover,
+.pfg-cc-group.pfg-cc-copied .pfg-cc-caret:hover {
+  background: #065f46;
+  color: #ffffff;
+}
+
+.pfg-cc-menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  min-width: 176px;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  padding: 5px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 9999;
+}
+
+.pfg-cc-menu.pfg-cc-open {
+  display: flex;
+}
+
+.pfg-cc-item {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #111827;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.pfg-cc-item:hover {
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+.pfg-cc-item-badge {
+  font-size: 10px;
+  font-weight: 700;
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 1px 5px;
+  border-radius: 999px;
+}
+
+.pfg-cc-menu-foot {
+  margin-top: 3px;
+  padding: 5px 8px 3px;
+  border-top: 1px solid #f3f4f6;
+  font-size: 10px;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Dark theme adaptation */
+.pfg-cc-dark .pfg-cc-group {
+  background: rgba(15, 23, 42, 0.88);
+  border-color: rgba(52, 211, 153, 0.35);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.32);
+}
+
+.pfg-cc-dark .pfg-cc-group:hover {
+  border-color: #34d399;
+}
+
+.pfg-cc-dark .pfg-cc-btn,
+.pfg-cc-dark .pfg-cc-caret {
+  color: #6ee7b7;
+}
+
+.pfg-cc-dark .pfg-cc-caret {
+  border-left-color: rgba(110, 231, 183, 0.22);
+}
+
+.pfg-cc-dark .pfg-cc-btn:hover,
+.pfg-cc-dark .pfg-cc-caret:hover {
+  background: rgba(4, 120, 87, 0.28);
+  color: #a7f3d0;
+}
+
+.pfg-cc-dark .pfg-cc-group.pfg-cc-copied {
+  background: #047857;
+  border-color: #10b981;
+}
+
+.pfg-cc-dark .pfg-cc-group.pfg-cc-copied .pfg-cc-btn,
+.pfg-cc-dark .pfg-cc-group.pfg-cc-copied .pfg-cc-caret {
+  color: #ffffff;
+}
+
+.pfg-cc-dark .pfg-cc-menu {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+}
+
+.pfg-cc-dark .pfg-cc-item {
+  color: #f1f5f9;
+}
+
+.pfg-cc-dark .pfg-cc-item:hover {
+  background: rgba(4, 120, 87, 0.35);
+  color: #a7f3d0;
+}
+
+.pfg-cc-dark .pfg-cc-item-badge {
+  background: rgba(4, 120, 87, 0.35);
+  border-color: rgba(52, 211, 153, 0.4);
+  color: #6ee7b7;
+}
+
+.pfg-cc-dark .pfg-cc-menu-foot {
+  border-top-color: #334155;
+  color: #94a3b8;
+}
+
+.pfg-cc-hidden {
+  display: none !important;
+}

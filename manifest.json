@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "AI Clean Copy — 一键干净复制 AI 回答到 Word / 公众号 (PayForGPT)",
+  "short_name": "AI Clean Copy",
+  "version": "1.0.0",
+  "description": "Local-only tool by PayForGPT to cleanly copy ChatGPT, DeepSeek, Claude & Gemini replies to Word, WeChat MP & Markdown without ** asterisks, <think> tags or broken LaTeX.",
+  "homepage_url": "https://payforgpt.com/tools/chatgpt-markdown",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "AI Clean Copy (PayForGPT)",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://chat.deepseek.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "lib/cleaner.js",
+        "content/inject.js"
+      ],
+      "css": [
+        "content/inject.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
