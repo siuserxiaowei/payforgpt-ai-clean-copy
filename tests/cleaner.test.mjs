@@ -285,4 +285,18 @@ test("manifest.json follows MV3 minimal permissions and all referenced assets ex
   for (const cssRel of manifest.content_scripts[0].css) {
     assert.ok(fs.existsSync(path.join(ROOT, cssRel)), `Missing content CSS: ${cssRel}`);
   }
+
+  assert.equal(manifest.default_locale, "zh_CN");
+  assert.equal(manifest.name, "__MSG_extName__");
+  assert.equal(manifest.short_name, "__MSG_extShortName__");
+  assert.equal(manifest.description, "__MSG_extDesc__");
+
+  for (const loc of ["zh_CN", "zh_TW", "en"]) {
+    const locFile = path.join(ROOT, "_locales", loc, "messages.json");
+    assert.ok(fs.existsSync(locFile), `Missing locale file: ${loc}`);
+    const msgs = JSON.parse(fs.readFileSync(locFile, "utf8"));
+    assert.ok(msgs.extName.message.length <= 45, `${loc} extName exceeds 45 chars`);
+    assert.ok(msgs.extShortName.message.length <= 12, `${loc} extShortName exceeds 12 chars`);
+    assert.ok(msgs.extDesc.message.length <= 132, `${loc} extDesc exceeds 132 chars`);
+  }
 });

@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "AI Clean Copy — Paste to Word & WeChat MP"
+  },
+  "extShortName": {
+    "message": "Clean Copy"
+  },
+  "extDesc": {
+    "message": "Local-only cleaner to copy ChatGPT, DeepSeek, Claude & Gemini replies to Word, WeChat MP & Markdown without ** or <think> tags."
+  },
+  "extActionTitle": {
+    "message": "AI Clean Copy — Word / WeChat / Markdown (PayForGPT)"
+  }
+}

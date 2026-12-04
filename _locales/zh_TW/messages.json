@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "AI 乾淨複製 — 一鍵複製到 Word 與公眾號"
+  },
+  "extShortName": {
+    "message": "AI 乾淨複製"
+  },
+  "extDesc": {
+    "message": "純本地零上傳！一鍵乾淨複製 ChatGPT / DeepSeek / Claude / Gemini 回答到 Word 與公眾號，去除 ** 星號、<think> 與引用角標。"
+  },
+  "extActionTitle": {
+    "message": "AI 乾淨複製 — Word / 公眾號 / Markdown (PayForGPT)"
+  }
+}

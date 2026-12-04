@@ -118,6 +118,35 @@
   }
 
   /**
+   * Resolve the live content element inside a message container at click time
+   * so React/SPA streaming re-mounts and < 2/2 > branch switches never leave stale refs.
+   */
+  function resolveLiveContentEl(containerEl, fallbackEl) {
+    if (!containerEl) return fallbackEl || null;
+    if (PLATFORM === "chatgpt") {
+      const md = containerEl.querySelector(".markdown, .prose");
+      if (md) return md;
+    } else if (PLATFORM === "deepseek") {
+      const mds = containerEl.querySelectorAll(".ds-markdown");
+      for (let i = 0; i < mds.length; i++) {
+        if (!mds[i].closest(".ds-think-content, [class*='think-content']")) {
+          return mds[i];
+        }
+      }
+    } else if (PLATFORM === "claude") {
+      const claudeMd = containerEl.querySelector(
+        ".font-claude-response, .font-claude-message, .standard-markdown, .progressive-markdown",
+      );
+      if (claudeMd) return claudeMd;
+    } else if (PLATFORM === "gemini") {
+      const gemMd = containerEl.querySelector(".model-response-text, message-content, .markdown");
+      if (gemMd) return gemMd;
+    }
+    if (fallbackEl && containerEl.contains(fallbackEl)) return fallbackEl;
+    return containerEl;
+  }
+
+  /**
    * Locate assistant message content roots across the 4 supported platforms.
    * Returns an array of { containerEl, contentEl } pairs.
    */
@@ -345,7 +374,7 @@
     document.querySelectorAll(".pfg-cc-bar[data-pfg-clean-copy='bar']").forEach(refreshBarLabels);
   }
 
-  function createToolbar(contentEl) {
+  function createToolbar(containerEl, initialContentEl) {
     const bar = document.createElement("div");
     bar.className = "pfg-cc-bar";
     bar.setAttribute("data-pfg-clean-copy", "bar");
@@ -396,7 +425,8 @@
 
     async function triggerCopy(fmt) {
       const s = getStrings();
-      const payload = buildPayload(contentEl, fmt);
+      const liveEl = resolveLiveContentEl(containerEl, initialContentEl);
+      const payload = buildPayload(liveEl, fmt);
       if (!payload) {
         mainBtn.textContent = s.empty;
         clearTimeout(resetTimer);
@@ -454,7 +484,7 @@
         continue;
       }
       containerEl.setAttribute("data-pfg-cc-bound", "1");
-      const bar = createToolbar(contentEl);
+      const bar = createToolbar(containerEl, contentEl);
       containerEl.appendChild(bar);
     }
   }

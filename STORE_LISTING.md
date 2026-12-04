@@ -101,10 +101,13 @@ Tired of broken `**asterisks**`, DeepSeek `<think>` reasoning blocks, ChatGPT `�
 
 ---
 
-## 6. Store Visual Assets Checklist (All 24-bit RGB PNG)
+## 6. Store Visual Assets & Localization Checklist
 
-- `icons/icon-128.png` — 128×128 RGBA extension icon
+- **Built-in Store Localization (`_locales/`)**: Bundled inside `dist/payforgpt-ai-clean-copy-v1.0.0.zip` (`zh_CN`, `zh_TW`, `en`), strictly adhering to `name <= 45` chars, `short_name <= 12` chars, and `description <= 132` chars.
+- `icons/icon-128.png` — 128×128 RGBA extension icon (Chrome Web Store)
+- `store-assets/store-logo-300x300.png` — 300×300 24-bit RGB store logo (Required by Microsoft Edge Partner Center)
 - `store-assets/screenshot-1-before-after-1280x800.png` — 1280×800 24-bit RGB
 - `store-assets/screenshot-2-popup-sandbox-1280x800.png` — 1280×800 24-bit RGB
 - `store-assets/screenshot-3-privacy-platforms-1280x800.png` — 1280×800 24-bit RGB
 - `store-assets/small-promo-tile-440x280.png` — 440×280 24-bit RGB
+- `store-assets/large-promo-tile-1400x560.png` — 1400×560 24-bit RGB (Chrome Marquee / Edge Large Promo Tile)
